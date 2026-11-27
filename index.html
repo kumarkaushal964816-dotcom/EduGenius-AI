@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="EduGenius AI - आपका मोबाइल स्टडी वर्कस्पेस">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg">
+<title>EduGenius AI</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#19263b;--text:#eef4ff;--muted:#a7b5ca;--accent:#72d6bd;--line:#293951}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2d,#09111e 65%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px 18px 14px;position:sticky;top:0;background:#0c1626ee;backdrop-filter:blur(12px);z-index:2;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#72d6bd,#6b9cff);display:grid;place-items:center;color:#09202a;font-weight:900;font-size:21px}
+h1{font-size:20px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}.welcome{padding:18px;border:1px solid #31504f;background:linear-gradient(130deg,#173c3b,#172b43);border-radius:20px;margin:4px 0 17px}
+.welcome h2{font-size:20px;margin:0 0 7px}.welcome p{color:#c5d8df;margin:0;line-height:1.5}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}
+nav button,.action{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:11px 6px;font-size:12px}
+nav button.active{background:#214a49;border-color:#4b9f8d;color:#dffff6}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}
+h3{font-size:17px;margin:0 0 12px}.hint{font-size:12px;color:var(--muted);line-height:1.5}
+label{display:block;font-size:13px;color:#cbd7e7;margin:12px 0 6px}
+input,textarea,select{width:100%;border:1px solid #344761;background:#0b1525;color:var(--text);border-radius:11px;padding:12px;font:inherit;outline:none}
+textarea{min-height:112px;resize:vertical}select{margin-bottom:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.primary{width:100%;border:0;border-radius:12px;padding:13px;background:linear-gradient(100deg,#72d6bd,#8eb6ff);color:#09202a;font-weight:800;margin-top:14px}
+.secondary{border:1px solid #42605f;background:#193331;color:#d9fff5;border-radius:11px;padding:10px 12px;margin-top:9px}
+.output{white-space:pre-wrap;line-height:1.6;color:#e6efff}.hidden{display:none!important}
+.item{padding:11px;border:1px solid var(--line);border-radius:11px;margin:8px 0;background:#0e192a}
+footer{text-align:center;color:#7f91a9;font-size:11px;padding:20px}
+@media(max-width:390px){nav button{font-size:11px;padding:10px 2px}.row{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">E</div><div><h1>EduGenius AI</h1><div class="sub">तुम्हारा Personal Study Workspace</div></div></div></header>
+<main>
+<section class="welcome"><h2>आज क्या पढ़ना है?</h2><p>PDF, lecture material और अपने prompts से पढ़ाई के नोट्स व्यवस्थित करो।</p></section>
+<nav>
+<button class="active" data-tab="notes">Notes Maker</button><button data-tab="chat">AI Chat</button><button data-tab="quiz">Quiz</button><button data-tab="library">Library</button>
+</nav>
+<section id="notes" class="tab">
+<div class="card">
+<h3>Advanced Notes Maker</h3>
+<p class="hint">अपना source text डालो। PDF से निकाला हुआ text भी यहाँ paste कर सकते हो। YouTube captions/transcript भी paste कर सकते हो।</p>
+<label>विषय / Chapter</label><input id="chapter" placeholder="जैसे: Work, Energy and Power">
+<label>Source material</label><textarea id="source" placeholder="यहाँ lecture transcript या PDF का text paste करें..."></textarea>
+<label>अपना Custom Prompt</label><textarea id="prompt">दिए गए source के क्रम में विस्तृत JEE notes बनाओ। कोई महत्वपूर्ण definition, concept, formula, condition या class example न छोड़ो। केवल source की जानकारी इस्तेमाल करो। जो जानकारी source में स्पष्ट नहीं है, उसे अलग से बताओ।</textarea>
+<div class="row"><div><label>भाषा</label><select id="lang"><option>Hindi + जरूरी English terms</option><option>शुद्ध हिंदी</option><option>Hinglish</option><option>English</option></select></div><div><label>नोट्स का प्रकार</label><select id="style"><option>Detailed Class Notes</option><option>Short Revision Notes</option><option>Formula Sheet</option><option>Question & Example Notes</option></select></div></div>
+<button class="primary" id="make">नोट्स तैयार करें</button><p class="hint" id="noteStatus">AI सेवा connect होने के बाद यह बटन असली AI notes बनाएगा।</p>
+</div>
+<div class="card"><h3>नोट्स का परिणाम</h3><div id="noteOutput" class="output hint">तैयार किए गए नोट्स यहाँ दिखाई देंगे।</div><button class="secondary" id="saveNote">Library में सेव करें</button><button class="secondary" id="downloadNote">TXT डाउनलोड करें</button></div>
+</section>
+<section id="chat" class="tab hidden"><div class="card"><h3>Source-based Study Chat</h3><p class="hint">अपने source के आधार पर सवाल पूछो।</p><textarea id="chatSource" placeholder="जिस chapter से सवाल पूछना है, उसका source text यहाँ paste करें।"></textarea><label>तुम्हारा सवाल</label><textarea id="question" placeholder="उदाहरण: Work-Energy theorem को आसान भाषा में समझाओ।"></textarea><button class="primary" id="ask">सवाल पूछें</button><div class="item output" id="chatOutput">जवाब यहाँ आएगा।</div></div></section>
+<section id="quiz" class="tab hidden"><div class="card"><h3>Practice Quiz</h3><p class="hint">इस शुरुआती संस्करण में quiz सुविधा का ढाँचा है। AI backend जुड़ने पर source से MCQ बनेंगे।</p><textarea id="quizSource" placeholder="जिस topic से MCQ चाहिए उसका text paste करें।"></textarea><button class="primary" id="quizBtn">MCQ बनाने की तैयारी</button><div id="quizOutput" class="output hint">अभी AI connection बाकी है।</div></div></section>
+<section id="library" class="tab hidden"><div class="card"><h3>मेरी Library</h3><p class="hint">इस फोन के browser में locally सेव किए नोट्स। Browser data clear करने पर हट सकते हैं।</p><div id="saved"></div></div></section>
+<footer>EduGenius AI • शुरुआती PWA प्रोटोटाइप • AI backend अभी connect करना बाकी है</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");if(b.dataset.tab==="library")renderLibrary()}));
+let latest="";
+function getSaved(){try{return JSON.parse(localStorage.getItem("eg_notes")||"[]")}catch(e){return []}}
+function renderLibrary(){let arr=getSaved();$("saved").innerHTML=arr.length?arr.map((x,i)=>`<div class="item"><b>${escapeHtml(x.title)}</b><p class="hint">${escapeHtml(x.date)}</p><button class="secondary" onclick="openSaved(${i})">فتح</button></div>`).join(""):"<p class='hint'>अभी कोई नोट्स सेव नहीं हैं।</p>"}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.openSaved=i=>{let x=getSaved()[i];latest=x.body;$("noteOutput").textContent=x.body;document.querySelector('[data-tab="notes"]').click()};
+$("make").onclick=()=>{$("noteStatus").textContent="AI backend अभी connect नहीं है। फिलहाल यह prototype है—यह अपने आप AI notes नहीं बना सकता।";if(!$("source").value.trim())$("noteStatus").textContent="पहले source material डालें।";};
+$("ask").onclick=()=>{$("chatOutput").textContent="AI backend अभी connect नहीं है। फिलहाल अपने source और सवाल इस prototype में तैयार रख सकते हो।"};
+$("quizBtn").onclick=()=>{$("quizOutput").textContent="Quiz generation के लिए AI backend connect करना बाकी है।"};
+$("saveNote").onclick=()=>{let body=$("noteOutput").textContent;if(!body||body.includes("तैयार किए गए नोट्स"))return alert("पहले नोट्स का परिणाम तैयार करें।");let a=getSaved();a.unshift({title:$("chapter").value||"बिना नाम के नोट्स",body,date:new Date().toLocaleString("hi-IN")});localStorage.setItem("eg_notes",JSON.stringify(a));alert("इस फोन के browser में सेव हो गया।");};
+$("downloadNote").onclick=()=>{let b=$("noteOutput").textContent;if(!b||b.includes("तैयार किए गए नोट्स"))return alert("डाउनलोड करने के लिए पहले नोट्स चाहिए।");let blob=new Blob([b],{type:"text/plain;charset=utf-8"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="EduGenius-Notes.txt";a.click();URL.revokeObjectURL(u)};
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+renderLibrary();
+</script></body></html>

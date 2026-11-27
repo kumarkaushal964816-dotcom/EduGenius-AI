@@ -1,0 +1,11 @@
+{
+  "name": "EduGenius AI",
+  "short_name": "EduGenius",
+  "description": "Personal study workspace",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "orientation": "portrait",
+  "icons": [{"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
